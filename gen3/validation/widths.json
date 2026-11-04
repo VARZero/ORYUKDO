@@ -1,0 +1,950 @@
+{
+  "predictor": "builtin",
+  "lsq": "builtin",
+  "configurations": [
+    {
+      "configuration": "1d3i",
+      "parameters": {
+        "DECODE": 1,
+        "EX_LANES": 3,
+        "MEM_EX_LANES": 1,
+        "AGU_LANES": 1,
+        "MEM_RESULTS": 1,
+        "MEM_OUTSTANDING": 1
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=48"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=1 completion=1 outstanding=0 full_cycles=18"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=12"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=1 completion=1 outstanding=1 full_cycles=12"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=1 completion=1 outstanding=1 full_cycles=20"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=1 completion=1 outstanding=1 full_cycles=6"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=1 completion=0 outstanding=1 full_cycles=15"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=15"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=12"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=2"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=3"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=3"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=1 DISPATCH=1 EX=3 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=6"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configuration": "2d5i",
+      "parameters": {
+        "DECODE": 2,
+        "EX_LANES": 5,
+        "MEM_EX_LANES": 1,
+        "AGU_LANES": 1,
+        "MEM_RESULTS": 1
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=24"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=2 agu=1 completion=1 outstanding=0 full_cycles=8"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=6"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=1 agu=1 completion=1 outstanding=4 full_cycles=6"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=2 agu=1 completion=1 outstanding=4 full_cycles=10"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=2"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=1 agu=1 completion=0 outstanding=4 full_cycles=7"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=6"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=6"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=1"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=2 agu=0 completion=0 outstanding=0 full_cycles=1"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=2 DISPATCH=2 EX=5 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=2 DISPATCH=2 EX=5 peaks decode=2 dispatch=2 ex_issue=2 agu=0 completion=0 outstanding=0 full_cycles=1"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configuration": "3d5i",
+      "parameters": {
+        "DECODE": 3,
+        "EX_LANES": 5,
+        "MEM_EX_LANES": 1,
+        "AGU_LANES": 1,
+        "MEM_RESULTS": 1
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=14"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=0 full_cycles=5"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=3 agu=1 completion=1 outstanding=1 full_cycles=4"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=1 agu=1 completion=1 outstanding=4 full_cycles=4"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=3 agu=1 completion=1 outstanding=4 full_cycles=6"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=1"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=1 agu=1 completion=0 outstanding=4 full_cycles=4"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=2"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=4"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=3 DISPATCH=3 EX=5 peaks decode=2 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=1"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=3 DISPATCH=3 EX=5 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=1"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configuration": "3d6i",
+      "parameters": {
+        "DECODE": 3,
+        "EX_LANES": 6
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=14"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=0 full_cycles=5"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=1 completion=1 outstanding=1 full_cycles=4"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=2 agu=2 completion=1 outstanding=4 full_cycles=4"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=2 completion=2 outstanding=4 full_cycles=6"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=1"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=2 agu=2 completion=0 outstanding=4 full_cycles=4"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=2"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=4"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=3 DISPATCH=3 EX=6 peaks decode=2 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=1"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=3 DISPATCH=3 EX=6 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=1"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configuration": "4d7i",
+      "parameters": {
+        "DECODE": 4,
+        "EX_LANES": 7,
+        "MEM_OUTSTANDING": 6,
+        "MEM_TAGGED_RESPONSES": 1
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=4 agu=0 completion=0 outstanding=0 full_cycles=12"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=2 agu=1 completion=1 outstanding=0 full_cycles=3"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=4 agu=1 completion=1 outstanding=1 full_cycles=3"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=2 agu=2 completion=1 outstanding=6 full_cycles=3"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=4 agu=2 completion=2 outstanding=6 full_cycles=5"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=0"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=2 agu=2 completion=1 outstanding=6 full_cycles=3"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=2"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=3"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=4 DISPATCH=4 EX=7 peaks decode=2 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=4 DISPATCH=4 EX=7 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=0"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configuration": "full_capacity",
+      "parameters": {
+        "DECODE": 3,
+        "EX_LANES": 6,
+        "WINDOWS": 8,
+        "WINDOW_SIZE": 16,
+        "PHY": 64,
+        "LSQ_DEPTH": 32,
+        "ENTRIES": 128
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=16"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=0 full_cycles=5"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=1 completion=1 outstanding=1 full_cycles=4"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=2 agu=2 completion=1 outstanding=4 full_cycles=4"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=2 completion=2 outstanding=4 full_cycles=6"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=1"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=2 agu=2 completion=0 outstanding=4 full_cycles=4"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=3"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=4"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=3 DISPATCH=3 EX=6 peaks decode=2 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=1"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=3 DISPATCH=3 EX=6 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=3 DISPATCH=3 EX=6 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=2"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configuration": "independent",
+      "parameters": {
+        "DECODE": 4,
+        "DISPATCH": 2,
+        "RETURNS": 1,
+        "EX_LANES": 5,
+        "EX_RESULTS": 3,
+        "AGU_LANES": 3,
+        "MEM_RESULTS": 1,
+        "MEM_OUTSTANDING": 3,
+        "MEM_TAGGED_RESPONSES": 1
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=4 DISPATCH=2 EX=5 peaks decode=4 dispatch=2 ex_issue=2 agu=0 completion=0 outstanding=0 full_cycles=12"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=4 DISPATCH=2 EX=5 peaks decode=4 dispatch=2 ex_issue=2 agu=1 completion=1 outstanding=0 full_cycles=3"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=4 DISPATCH=2 EX=5 peaks decode=4 dispatch=2 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=3"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=4 DISPATCH=2 EX=5 peaks decode=4 dispatch=2 ex_issue=2 agu=2 completion=1 outstanding=3 full_cycles=3"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=4 DISPATCH=2 EX=5 peaks decode=4 dispatch=2 ex_issue=2 agu=2 completion=1 outstanding=3 full_cycles=5"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=4 DISPATCH=2 EX=5 peaks decode=3 dispatch=2 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=0"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=4 DISPATCH=2 EX=5 peaks decode=4 dispatch=2 ex_issue=2 agu=2 completion=1 outstanding=3 full_cycles=3"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=4 DISPATCH=2 EX=5 peaks decode=4 dispatch=2 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=2"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=4 DISPATCH=2 EX=5 peaks decode=4 dispatch=2 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=3"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=4 DISPATCH=2 EX=5 peaks decode=2 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=4 DISPATCH=2 EX=5 peaks decode=3 dispatch=2 ex_issue=2 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=4 DISPATCH=2 EX=5 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=4 DISPATCH=2 EX=5 peaks decode=3 dispatch=2 ex_issue=2 agu=0 completion=0 outstanding=0 full_cycles=0"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configuration": "single_window",
+      "parameters": {
+        "DECODE": 3,
+        "EX_LANES": 5,
+        "MEM_EX_LANES": 1,
+        "AGU_LANES": 1,
+        "MEM_RESULTS": 1,
+        "MEM_OUTSTANDING": 2,
+        "WINDOWS": 1,
+        "WINDOW_SIZE": 5,
+        "PHY": 20,
+        "LSQ_DEPTH": 5,
+        "ENTRIES": 17
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=10"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=2"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=1"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=1 agu=1 completion=1 outstanding=2 full_cycles=2"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=3 agu=1 completion=1 outstanding=2 full_cycles=4"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=1"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=3 DISPATCH=3 EX=5 peaks decode=2 dispatch=2 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=3 DISPATCH=3 EX=5 peaks decode=2 dispatch=2 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=1"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=3 DISPATCH=3 EX=5 peaks decode=2 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=1"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=3 DISPATCH=3 EX=5 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=1"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=3 DISPATCH=3 EX=5 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configuration": "tiny_windows",
+      "parameters": {
+        "DECODE": 4,
+        "EX_LANES": 7,
+        "WINDOWS": 3,
+        "WINDOW_SIZE": 1,
+        "PHY": 19,
+        "LSQ_DEPTH": 3,
+        "MEM_OUTSTANDING": 3,
+        "ENTRIES": 17,
+        "ISSUE": 3
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=4 DISPATCH=4 EX=7 peaks decode=2 dispatch=2 ex_issue=1 agu=1 completion=1 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=0"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=2 agu=2 completion=1 outstanding=3 full_cycles=0"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=3 agu=2 completion=1 outstanding=3 full_cycles=0"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=0"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=4 DISPATCH=4 EX=7 peaks decode=2 dispatch=2 ex_issue=2 agu=2 completion=0 outstanding=2 full_cycles=0"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=4 DISPATCH=4 EX=7 peaks decode=2 dispatch=2 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=4 DISPATCH=4 EX=7 peaks decode=2 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=4 DISPATCH=4 EX=7 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=4 DISPATCH=4 EX=7 peaks decode=2 dispatch=2 ex_issue=2 agu=0 completion=0 outstanding=0 full_cycles=0"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configuration": "pressure",
+      "parameters": {
+        "DECODE": 4,
+        "EX_LANES": 7,
+        "WINDOWS": 3,
+        "WINDOW_SIZE": 3,
+        "PHY": 19,
+        "LSQ_DEPTH": 3,
+        "ENTRIES": 17,
+        "ISSUE": 3,
+        "UPDATES": 2,
+        "MEM_OUTSTANDING": 3,
+        "MEM_TAGGED_RESPONSES": 1
+      },
+      "cases": [
+        {
+          "case": 0,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=0 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=2"
+        },
+        {
+          "case": 1,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=1 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=2 agu=1 completion=1 outstanding=0 full_cycles=1"
+        },
+        {
+          "case": 2,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=2 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=4 agu=1 completion=1 outstanding=1 full_cycles=2"
+        },
+        {
+          "case": 3,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=3 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=2 agu=2 completion=1 outstanding=3 full_cycles=0"
+        },
+        {
+          "case": 4,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=4 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=4 agu=2 completion=2 outstanding=3 full_cycles=1"
+        },
+        {
+          "case": 5,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=5 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=2 agu=1 completion=1 outstanding=1 full_cycles=0"
+        },
+        {
+          "case": 6,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=6 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=2 agu=2 completion=1 outstanding=3 full_cycles=0"
+        },
+        {
+          "case": 7,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=7 DECODE=4 DISPATCH=4 EX=7 peaks decode=2 dispatch=2 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 8,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=8 DECODE=4 DISPATCH=4 EX=7 peaks decode=4 dispatch=4 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=2"
+        },
+        {
+          "case": 9,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=9 DECODE=4 DISPATCH=4 EX=7 peaks decode=2 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 10,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=10 DECODE=4 DISPATCH=4 EX=7 peaks decode=3 dispatch=3 ex_issue=3 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 11,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=11 DECODE=4 DISPATCH=4 EX=7 peaks decode=1 dispatch=1 ex_issue=1 agu=0 completion=0 outstanding=0 full_cycles=0"
+        },
+        {
+          "case": 12,
+          "passed": true,
+          "exit_code": 0,
+          "metrics": "PASS gen3 width TEST=12 DECODE=4 DISPATCH=4 EX=7 peaks decode=2 dispatch=2 ex_issue=2 agu=0 completion=0 outstanding=0 full_cycles=0"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "source_hashes": {
+    "src/RTL/_element_logics.sv": "b330cb3f3af0bc1e0650f40ea11b5d407378718bc6a945f669c1228f1fa8df6d",
+    "src/RTL/instruction_state_table.sv": "3362962bcd15bd66431baafafef0f48bec3f8be552c65902b832e75028f7569e",
+    "src/RTL/ready_station.sv": "d33c25b208cdcc0f24d91e951ac51608d30e81b0c305c3fc9e0cdc73915ab059",
+    "src/RTL/oryukdo_gen3_util.sv": "977f53fe09c46135ce01b20514c282ee8c72e7d868cca5c28445d250e9305ba5",
+    "src/RTL/oryukdo_gen3_instruction_state_table.sv": "29eb6241fe920efd1fde01c4421df6ed23206138b7020a855d6ec8dd1e067c97",
+    "src/RTL/oryukdo_gen3_ready_station.sv": "aed9878195a55587509cc515ecb893775e14583c9245682d6ce57b2ccaed4811",
+    "src/RTL/oryukdo_gen3_dependency_mapper.sv": "44df402ce0b433e88c470ddd9d766d6b5f3b3b028c07ccbe76a94fa854fac105",
+    "src/RTL/oryukdo_gen3_rename.sv": "f48dafb925e5a2e54561179b4cc20a7cd95462f4695527038fa61922de6b05ff",
+    "src/RTL/oryukdo_gen3_fcl.sv": "cabec1e06955a62a9536618e28c017fefbe519c6d2a44db1d0bf14a83bca8230",
+    "src/RTL/oryukdo_gen3_predictor.sv": "05cf611d15d10608a5eb77be1136a447795ad2236bcc0be8cbce65e755104353",
+    "src/RTL/oryukdo_gen3_lsq.sv": "9ddf46e2947247a09fae49139f88f45da419a304e9495b6300bcbc001e4d9ebf",
+    "src/RTL/oryukdo_gen3_scheduler.sv": "19d031691e50e757278c1095fe8775698262eac2b06b705cde0c5e443a51a86f",
+    "src/TB/tb_gen3_width.sv": "59400b0eb850713c2b06e4c3ad214e7c4592ccab9c3d47d940c35f00179e09a6"
+  }
+}

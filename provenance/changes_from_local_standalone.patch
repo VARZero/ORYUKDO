@@ -1,0 +1,160 @@
+--- standalone/rtl/oryukdo_flow_control_logic.sv
++++ board-tested/rtl/oryukdo_flow_control_logic.sv
+@@ -196,7 +196,7 @@
+     always_comb begin
+         windows_drained = 1'b1;
+         for (int w=0;w<STRUCT_FLOW_WINDOWS;w++)
+-            if (fdu_active[w] && (!branch_drained[w] || fdu_admitted[w] != (fdu_completed[w] | fdu_discarded[w])))
++            if (fdu_active[w] && (!branch_drained[w] || (|(fdu_killed[w] & fdu_admitted[w] & ~(fdu_completed[w] | fdu_discarded[w])))))
+                 windows_drained = 1'b0;
+     end
+     // Already-sent PC requests must receive and discard their responses
+@@ -251,6 +251,12 @@
+         (int'(reclaim_index)<RECLAIM_TOTAL) &&
+         reclaim_renamed[reclaim_slot_idx] && reclaim_killed[reclaim_slot_idx] &&
+         (reclaim_phy != '0);
++    // The recovery boundary itself can be a side effect (e.g. MRET). Its
++    // completion waits for approval after redirect; only killed slots drain.
++    wire [STRUCT_FLOW_WINDOWS-1:0] pending_reclaim;
++    for(genvar w=0; w<STRUCT_FLOW_WINDOWS; w++) begin
++        assign pending_reclaim[w]=|(fdu_killed[w] & fdu_renamed[w]);
++    end
+     assign o_reclaim_done = reclaim_finished && i_recovery_kill_active;
+     always_ff @(posedge clk) begin
+         if (!reset_n) begin reclaim_started<=1'b0;reclaim_finished<=1'b0;reclaim_index<='0;end
+@@ -259,7 +265,7 @@
+         end else if (windows_drained && !reclaim_finished) begin
+             reclaim_started<=1'b1;
+             if (reclaim_started) begin
+-                if (int'(reclaim_index)==RECLAIM_TOTAL-1) reclaim_finished<=1'b1;
++                if (!(|pending_reclaim) || int'(reclaim_index)==RECLAIM_TOTAL-1) reclaim_finished<=1'b1;
+                 else reclaim_index<=reclaim_index+1'b1;
+             end
+         end
+@@ -507,11 +513,9 @@
+     localparam int IDX_W = MAX_INSTRUCTIONS>1 ? $clog2(MAX_INSTRUCTIONS) : 1;
+     // A tag is unique for the lifetime of the window. Only the low word
+     // address bits are required to recover an admitted slot in that window.
+-    function automatic logic [IDX_W-1:0] slot_of(input logic [PC_W-1:0] pc);
+-        if ((PC_STEP & (PC_STEP-1))==0)
+-            return IDX_W'(pc/PC_STEP) - IDX_W'(o_start_pc/PC_STEP);
+-        return IDX_W'((pc-o_start_pc)/PC_STEP);
+-    endfunction
++    // Explicit expressions keep each continuous assignment's dependencies local.
++    // The power-of-two case only needs the low slot-index bits of word addresses.
++
+     function automatic logic belongs(input logic [TAG_W-1:0] tag_value);
+         return tag_value[TAG_W-1:PC_W]==FLOW_W'(WINDOW_ID);
+     endfunction
+@@ -535,9 +539,9 @@
+         for (int e=0;e<EXCEPTION_CHANNELS;e++) begin
+             if (i_exception_valid[e] && belongs(i_exception_tag[e*TAG_W +: TAG_W]) &&
+                 ((!fault_present && !fault_new) ||
+-                 slot_of(i_exception_tag[e*TAG_W +: PC_W]) < first_slot)) begin
++                 (((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((i_exception_tag[e*TAG_W +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((i_exception_tag[e*TAG_W +: PC_W])-o_start_pc)/PC_STEP)) < first_slot)) begin
+                 fault_new=1;
+-                first_slot=slot_of(i_exception_tag[e*TAG_W +: PC_W]);
++                first_slot=(((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((i_exception_tag[e*TAG_W +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((i_exception_tag[e*TAG_W +: PC_W])-o_start_pc)/PC_STEP));
+                 first_cause=i_exception_cause[e*6 +: 6];
+                 first_value=i_exception_tval[e*PC_W +: PC_W];
+             end
+@@ -545,7 +549,7 @@
+     end
+     wire [FLOW_W-1:0] distance_to_flow=i_window_id-i_kill_oldest_flow;
+     wire [FLOW_W-1:0] distance_to_boundary=i_kill_boundary[TAG_W-1:PC_W]-i_kill_oldest_flow;
+-    wire [IDX_W-1:0] boundary_slot=slot_of(i_kill_boundary[0 +: PC_W]);
++    wire [IDX_W-1:0] boundary_slot=(((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((i_kill_boundary[0 +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((i_kill_boundary[0 +: PC_W])-o_start_pc)/PC_STEP));
+     logic [MAX_INSTRUCTIONS-1:0] await_outcome;
+     assign o_branch_drained=!(|await_outcome);
+     wire retire=o_branch_drained && reset_n && o_active && o_closed && i_retire_enable &&
+@@ -589,26 +593,26 @@
+         wire [EXCEPTION_CHANNELS-1:0] exception_slot;
+         for(genvar d=0;d<DECODE;d++) begin : G_DECODE
+             assign add_slot[d]=i_new_valid[d] && belongs(i_new_pc[d*TAG_W +: TAG_W]) &&
+-                slot_of(i_new_pc[d*TAG_W +: PC_W])==IDX_W'(s);
++                (((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((i_new_pc[d*TAG_W +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((i_new_pc[d*TAG_W +: PC_W])-o_start_pc)/PC_STEP))==IDX_W'(s);
+             assign rename_slot[d]=add_slot[d] && i_rename_rd_valid[d];
+             assign retire_slot[d]=add_slot[d] && i_retired_valid[d];
+             assign side_slot[d]=i_sidefx_valid[d] && belongs(i_sidefx_tag[d*TAG_W +: TAG_W]) &&
+-                slot_of(i_sidefx_tag[d*TAG_W +: PC_W])==IDX_W'(s);
++                (((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((i_sidefx_tag[d*TAG_W +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((i_sidefx_tag[d*TAG_W +: PC_W])-o_start_pc)/PC_STEP))==IDX_W'(s);
+         end
+         for(genvar e=0;e<DONE_CHANNELS;e++)
+             assign done_slot[e]=i_done_valid[e] && belongs(i_done_pc[e*TAG_W +: TAG_W]) &&
+-                slot_of(i_done_pc[e*TAG_W +: PC_W])==IDX_W'(s);
++                (((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((i_done_pc[e*TAG_W +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((i_done_pc[e*TAG_W +: PC_W])-o_start_pc)/PC_STEP))==IDX_W'(s);
+         for(genvar e=0;e<DISCARD_CHANNELS;e++)
+             assign discard_slot[e]=i_discard_valid[e] && belongs(i_discard_pc[e*TAG_W +: TAG_W]) &&
+-                slot_of(i_discard_pc[e*TAG_W +: PC_W])==IDX_W'(s);
++                (((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((i_discard_pc[e*TAG_W +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((i_discard_pc[e*TAG_W +: PC_W])-o_start_pc)/PC_STEP))==IDX_W'(s);
+         for(genvar e=0;e<EXCEPTION_CHANNELS;e++)
+             assign exception_slot[e]=i_exception_valid[e] && belongs(i_exception_tag[e*TAG_W +: TAG_W]) &&
+-                slot_of(i_exception_tag[e*TAG_W +: PC_W])==IDX_W'(s);
++                (((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((i_exception_tag[e*TAG_W +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((i_exception_tag[e*TAG_W +: PC_W])-o_start_pc)/PC_STEP))==IDX_W'(s);
+         wire [RESOLVE_LANES-1:0] resolved_here;
+         for(genvar b=0;b<RESOLVE_LANES;b++) begin : G_RESOLVE
+             wire [TAG_W-1:0] tag_value=i_branch_data[b*(TAG_W+PC_W) +: TAG_W];
+             assign resolved_here[b]=i_branch_valid[b] && belongs(tag_value) &&
+-                slot_of(tag_value[0 +: PC_W])==IDX_W'(s);
++                (((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((tag_value[0 +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((tag_value[0 +: PC_W])-o_start_pc)/PC_STEP))==IDX_W'(s);
+         end
+         // Discard on the result bus only accounts for WBC. A separately
+         // pipelined branch outcome still owns its tag until it arrives.
+@@ -617,7 +621,7 @@
+             else if(i_open || (|resolved_here) || (|exception_slot) ||
+                     (|discard_slot[DISCARD_CHANNELS-1:DONE_CHANNELS])) await_outcome[s]<=0;
+             else if(o_active && i_branch_push && belongs(i_branch_tag) &&
+-                    slot_of(i_branch_tag[0 +: PC_W])==IDX_W'(s)) await_outcome[s]<=1;
++                    (((PC_STEP & (PC_STEP-1))==0) ? (IDX_W'((i_branch_tag[0 +: PC_W])/PC_STEP) - IDX_W'(o_start_pc/PC_STEP)) : IDX_W'(((i_branch_tag[0 +: PC_W])-o_start_pc)/PC_STEP))==IDX_W'(s)) await_outcome[s]<=1;
+         end
+         assign o_exception[s]=fault_present && fault_slot==IDX_W'(s);
+         assign o_cause[s*6 +: 6]=fault_cause;
+--- standalone/rtl/oryukdo_recovery_arbiter.sv
++++ board-tested/rtl/oryukdo_recovery_arbiter.sv
+@@ -89,7 +89,11 @@
+                 DRAIN: if (i_drain_done) state <= RENAME;
+                 RENAME: if (i_rename_restored) begin
+                     if (o_recovery_type == 2'd0) state <= IDLE;
+-                    else state <= TRAP_CSR;
++                    else begin
++                        // Delegation and vectored targets depend on the captured trap cause.
++                        o_redirect_pc <= i_trap_vector_pc;
++                        state <= TRAP_CSR;
++                    end
+                 end
+                 TRAP_CSR: if (i_trap_csr_done) state <= IDLE;
+                 default: state <= IDLE;
+--- standalone/rtl/oryukdo_control_plane.sv
++++ board-tested/rtl/oryukdo_control_plane.sv
+@@ -119,7 +119,9 @@
+             (!branch_in_oldest || s<int'(branch_slot) ||
+             (SLOT_W'(s)==branch_slot && effective_exception[s]));
+     end
+-    wire take_branch = branch_recovery_valid && branch_in_oldest && !trap_valid &&
++    // The commit cursor is loaded at the opening edge. During that edge it
++    // still describes the previous window, even though tags name the new one.
++    wire take_branch = !i_window_open && branch_recovery_valid && branch_in_oldest && !trap_valid &&
+         COUNT_W'(branch_slot)==commit_cursor &&
+         !effective_exception[int'(commit_cursor)];
+     wire [$clog2(FLOWS*4+1)-1:0] branch_count;
+--- standalone/rtl/oryukdo_scheduler_integrated.sv
++++ board-tested/rtl/oryukdo_scheduler_integrated.sv
+@@ -1,6 +1,7 @@
+ `timescale 1ns/1ps
+ module oryukdo_gen3_scheduler #(
+     // Instruction Set Parameters
++    parameter bit ASYNC_PORT_ISOLATION = 1,
+     parameter int IS_INST_PC_BITWIDTH                   = 32,
+     parameter int IS_INST_PC_STEP                       = 4,
+     parameter int IS_INST_BITWIDTH                      = 32,
+@@ -193,7 +194,9 @@
+     wire core_reset_n = core_release[1];
+     // A single flop qualifies the interface even for a sub-cycle reset pulse.
+     // Release aligns with core_release[1] on the fourth rising edge.
+-    wire io_live = pin_release[3];
++    // Only a stand-alone boundary may use asynchronous pin isolation. Inside
++    // a CPU, Issue/Get/WBC paths feed back into the BRAM control cone.
++    wire io_live = ASYNC_PORT_ISOLATION ? pin_release[3] : core_reset_n;
+ 
+     // Keep asynchronous interface isolation outside the scheduler feedback.
+     wire [STRUCT_DECODE_NEW_INST-1:0] core_im_req_pc_valid;

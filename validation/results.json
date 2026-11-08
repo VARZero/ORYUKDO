@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-08",
+  "scope": "게시할 스케줄러 소스로 실행한 Verilator 독립 Mock Backend 회귀 검증",
+  "command": "bash scripts/verify.sh",
+  "wrapper_exit_code": 0,
+  "simulation_pass": 13,
+  "lint_pass": 3,
+  "tests": [
+    {
+      "test": "warm-reset.log",
+      "result": "PASS",
+      "sha256": "b8bbb80ec08d8bb57c6b3694d2888b68e23245b1cc46ea0ef24b7d417d81aeca"
+    },
+    {
+      "test": "gen3-91.log",
+      "result": "PASS",
+      "sha256": "0f0707d444825c02ba1d0c29b396bc8a5417796c60c7ddfa9ed25a0170590126"
+    },
+    {
+      "test": "gen3-6101.log",
+      "result": "PASS",
+      "sha256": "e8b8aac58f3fc707e05ebe63171cb7ad536b68e1806a049f26992934088dcebb"
+    },
+    {
+      "test": "gen3-721.log",
+      "result": "PASS",
+      "sha256": "18c12ec3e8d672ac28182b45463dab841cdb90f9882b8bd28ee2301103fc06a4"
+    },
+    {
+      "test": "gen3-20261106.log",
+      "result": "PASS",
+      "sha256": "32c8e3f334a6cba8cf015b6d0a0c3b13b2ef9841de92119e4dfb581987688a77"
+    },
+    {
+      "test": "long-stress.log",
+      "result": "PASS",
+      "sha256": "bc159dcc32e9d919568a9509f84c0fb04caf2ebb98349312cc989c64478789a3"
+    },
+    {
+      "test": "scenario-1.log",
+      "result": "PASS",
+      "sha256": "c197908afd5a3c7f1ccb7eea9b0c4251214b20891b4142c2d149fead752688e7"
+    },
+    {
+      "test": "scenario-2.log",
+      "result": "PASS",
+      "sha256": "d0c0d1f260094ae37c9b421cf3588e69c2d53c329498fd83f946b76e83dee9e8"
+    },
+    {
+      "test": "scenario-3.log",
+      "result": "PASS",
+      "sha256": "b4d9fbfcc5486a23927099ffa2ddb50a8f8fe517b6dd44c58bd93f651db42e55"
+    },
+    {
+      "test": "scenario-4.log",
+      "result": "PASS",
+      "sha256": "6e5227eca8de19351a2ed8ec81a3acc93da382ad036bd8304103c93a1b992cc1"
+    },
+    {
+      "test": "checkpoint-test.log",
+      "result": "PASS",
+      "sha256": "2222cd0a4c8df90413137409b1c5e8fc67f85e115ce6d390085cfe38f927505f"
+    },
+    {
+      "test": "custom-test.log",
+      "result": "PASS",
+      "sha256": "221d7634f8798cfb0f24d323e6aac7fde84c9b89cb7f027879cd4f16fe40b746"
+    },
+    {
+      "test": "protocol-test.log",
+      "result": "PASS",
+      "sha256": "d5580868decde97c87565c0b8054c11ccff2d787d3be55d7eb732415a9a5e384"
+    },
+    {
+      "test": "lint.log",
+      "result": "PASS",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "lint-d2.log",
+      "result": "PASS",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "lint-d4.log",
+      "result": "PASS",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "scope": "실보드 검증 빌드에서 추출한 스케줄러 전용 RTL. CPU·SoC·vendor IP는 포함하지 않음",
+  "board_bit_sha256": "9e762305efd3c376cce979bb6857f428e02ccfe275388b85d412e39d44f9296b",
+  "files": [
+    {
+      "path": "gen2/src/RTL/_element_logics.sv",
+      "sha256": "248cba403905595d7b1c25edbef484c248a350fd3f9bb769dbe0705b6f27feda"
+    },
+    {
+      "path": "gen2/src/RTL/instruction_state_table.sv",
+      "sha256": "5806c2cf2fef46c53bc059f1d787fa2b6cf97d281dea5bbc707fe05121e2f031"
+    },
+    {
+      "path": "gen2/src/RTL/physical_register_mapper.sv",
+      "sha256": "c76e5a59ee7b284460b369eb31148856350bcd5472cd54a8ae46776cfa4d796b"
+    },
+    {
+      "path": "gen2/src/RTL/ready_station.sv",
+      "sha256": "caf99299fcc28166b68fbd95206c8620f7fdf76fd8526019f33a0d2ee1fffaeb"
+    },
+    {
+      "path": "rtl/oryukdo_new_entry_logic.sv",
+      "sha256": "6deb9e43f75c691fcd9915aa9862182f64fd1335ab3b541691d2a01544ef160d"
+    },
+    {
+      "path": "rtl/oryukdo_flow_control_logic.sv",
+      "sha256": "e0616f4e667d0c028ea99d7e2b45ff280eade81e51b1c7206de70d8bd7927b0e"
+    },
+    {
+      "path": "rtl/oryukdo_load_store_queue.sv",
+      "sha256": "37ccfc39e4fda47ee28b5f1f0b4c3a3f8983778a8f15c0feff48f03b78db2d7e"
+    },
+    {
+      "path": "gen2/src/RTL/write_back_concatenation.sv",
+      "sha256": "9a62e2fdcdd6723a241d5d7e1264be3053427fbf47efa18dc878f6cd6fb41b68"
+    },
+    {
+      "path": "rtl/oryukdo_issue_guard.sv",
+      "sha256": "112eb2e7994e3558c4d964332bd14a78b037e352def36e2364579bb801868eb0"
+    },
+    {
+      "path": "rtl/oryukdo_result_guard.sv",
+      "sha256": "ba23cfdd1532a3e84d1da05b14327a313cc3f5e8cf7c9ea36520d2d28bf00617"
+    },
+    {
+      "path": "rtl/oryukdo_recovery_boundary.sv",
+      "sha256": "696599c1aea8b33bb4dec4c3fd35ff3d505fb15f8addc6a66012403e77790854"
+    },
+    {
+      "path": "rtl/oryukdo_branch_recovery.sv",
+      "sha256": "fd79c1f9b4caf53a1dd94f5ddfb291af440723368449628d8cac893862f22fad"
+    },
+    {
+      "path": "rtl/oryukdo_branch_predictor.sv",
+      "sha256": "6aa0734bbab6b2b0c7a7fdeabae00410f5b16b442027a7e83c018f651d6e6ba4"
+    },
+    {
+      "path": "rtl/oryukdo_recovery_mapper.sv",
+      "sha256": "5ec9e411dd56c6e21c864fe9c845e22b495efa62d27ce249ef0e48b03d4e8069"
+    },
+    {
+      "path": "rtl/oryukdo_recovery_arbiter.sv",
+      "sha256": "30ae257c804228bfb51abe43980bcca4b0301ab329402d965333065c38c55f19"
+    },
+    {
+      "path": "rtl/oryukdo_commit_trap_controller.sv",
+      "sha256": "930c8082a4bb1cc24c72aa13826c42c4f3ec8c90586446ffec124feda88f8d11"
+    },
+    {
+      "path": "rtl/oryukdo_sidefx_commit_bridge.sv",
+      "sha256": "4db3742c8e57a808a3fb03ade34dae514f9ca4f6fe6395c074208355a58c2e4f"
+    },
+    {
+      "path": "rtl/oryukdo_control_plane.sv",
+      "sha256": "b60c6b0633205be6f79e28691f7c3fa1cea5aa72fdf5d31cc218dc0f26823678"
+    },
+    {
+      "path": "rtl/oryukdo_scheduler_integrated.sv",
+      "sha256": "362ea0cef27e15e75519dd82141fd6f174b60128c5587e54ef2d13eda5a093a2"
+    },
+    {
+      "path": "rtl/oryukdo_exception_prefix_map.sv",
+      "sha256": "e4ac759ebf8c13bce41cda6af10a3bbd54a54eaac0ccd840528bb52e4f6eab02"
+    }
+  ]
+}

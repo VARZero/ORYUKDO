@@ -1,0 +1,2 @@
+PASS wrapped PC and five-window age; side effects with backpressure, delayed completion, same-cycle success/error
+- tests/tb_protocols.sv:47: Verilog $finish

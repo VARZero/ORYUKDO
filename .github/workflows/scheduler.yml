@@ -1,0 +1,29 @@
+name: 오륙도 스케줄러 검증
+on:
+  push:
+    paths: ['rtl/**', 'gen2/**', 'tests/**', 'scripts/**', 'provenance/**', '.github/workflows/scheduler.yml']
+  pull_request:
+    paths: ['rtl/**', 'gen2/**', 'tests/**', 'scripts/**', 'provenance/**', '.github/workflows/scheduler.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verilator 설치
+        run: sudo apt-get update && sudo apt-get install -y verilator
+      - name: 소스 명세 대조
+        run: python3 scripts/check_source_identity.py
+      - name: 스케줄러 회귀 검증
+        env:
+          BUILD_DIR: /tmp/oryukdo-scheduler-ci
+        run: bash scripts/verify.sh
+      - name: 검증 로그 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scheduler-regression
+          path: logs/

@@ -1,0 +1,8 @@
+/logs/
+/reports/
+/build/
+/obj_dir/
+/.Xil/
+**/__pycache__/
+*.jou
+*.pb

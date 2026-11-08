@@ -1,0 +1,2 @@
+PASS seed=91 cycles=16635 committed=2001 max_decode/issue/commit=3/5/3 checkpoints=4 full_stalls=185 issue/result/LSQ_discards=318/26/50 side_effects=84 traps=2 simultaneous_fault_windows=4 triple_collisions=0 warm_resets=3
+- tests/tb_gen3.sv:370: Verilog $finish

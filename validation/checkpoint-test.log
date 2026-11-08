@@ -1,0 +1,2 @@
+PASS tb_branch_recovery (capacity, program order, restore, pointer wrap)
+- tests/tb_branch_recovery.sv:80: Verilog $finish
